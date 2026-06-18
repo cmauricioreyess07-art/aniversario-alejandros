@@ -1,0 +1,156 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  overflow:hidden;
+  font-family:"Segoe UI",system-ui,sans-serif;
+  color:#fff;
+  background:#05020f;
+}
+.space-bg{position:fixed;inset:-25px;overflow:hidden;background:
+radial-gradient(circle at 20% 20%,rgba(128,75,255,.28),transparent 30%),
+radial-gradient(circle at 80% 70%,rgba(255,95,180,.22),transparent 35%),
+linear-gradient(180deg,#08031a 0%,#020107 100%);}
+.nebula{position:absolute;width:55vw;height:55vw;border-radius:50%;filter:blur(70px);opacity:.35;animation:float 18s infinite alternate ease-in-out}
+.nebula-a{left:-10vw;top:5vh;background:#7b4dff}
+.nebula-b{right:-12vw;bottom:-8vh;background:#ff5dad;animation-duration:23s}
+@keyframes float{to{transform:translate(60px,-35px) scale(1.08)}}
+.stars-layer:before,.stars-layer:after{
+  content:"";position:absolute;inset:0;
+  background-image:radial-gradient(#fff 1px,transparent 1px);
+  background-size:70px 70px;
+  opacity:.35;animation:twinkle 5s infinite alternate;
+}
+.stars-layer:after{background-size:110px 110px;opacity:.18;animation-duration:8s}
+@keyframes twinkle{to{opacity:.75}}
+.shooting-stars:before,.shooting-stars:after{
+  content:"";position:absolute;width:160px;height:2px;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+  top:20%;left:-180px;opacity:.8;transform:rotate(-25deg);
+  animation:shoot 7s infinite;
+}
+.shooting-stars:after{top:65%;animation-delay:3s;animation-duration:9s}
+@keyframes shoot{0%{transform:translateX(0) rotate(-25deg);opacity:0}10%{opacity:.9}30%{transform:translateX(125vw) rotate(-25deg);opacity:0}100%{opacity:0}}
+
+.screen{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  padding:28px;opacity:0;pointer-events:none;transform:scale(1.04);
+  transition:opacity .9s ease, transform .9s ease;
+}
+.screen.active{opacity:1;pointer-events:auto;transform:scale(1)}
+.card{
+  width:min(760px,92vw);padding:42px 32px;border:1px solid rgba(255,255,255,.18);
+  border-radius:30px;background:rgba(9,5,28,.55);backdrop-filter:blur(18px);
+  box-shadow:0 0 60px rgba(160,90,255,.25);text-align:center;
+}
+.hero h1,.final-card h1{font-size:clamp(2.1rem,6vw,4.8rem);line-height:1.05;margin:12px 0;background:linear-gradient(90deg,#fff,#ffc7ef,#bca7ff);-webkit-background-clip:text;color:transparent}
+h2{font-size:clamp(1.8rem,4vw,3.4rem)}
+.text,p{font-size:clamp(1rem,2.3vw,1.25rem);line-height:1.7;color:#efeaff}
+.mini{text-transform:uppercase;letter-spacing:4px;font-size:.8rem;color:#ffd2f4}
+.hint{margin-top:18px;color:#d9cfff}
+button{
+  margin-top:28px;border:0;border-radius:999px;padding:15px 30px;
+  color:#15051f;background:linear-gradient(90deg,#fff,#ffd0f0,#cdbdff);
+  font-weight:700;font-size:1rem;cursor:pointer;
+  box-shadow:0 0 35px rgba(255,200,240,.35);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+button:hover{transform:translateY(-3px);box-shadow:0 0 55px rgba(255,200,240,.55)}
+.top-text{position:absolute;top:6vh;text-align:center;width:min(850px,92vw);z-index:4}
+#clickArea{position:absolute;inset:0;cursor:crosshair}
+.created-star{
+  position:absolute;width:12px;height:12px;border-radius:50%;background:white;
+  box-shadow:0 0 18px white,0 0 35px #d9c1ff;animation:pop .7s ease,pulse 2.5s infinite alternate;
+}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes pulse{to{transform:scale(1.45);opacity:.6}}
+.message-box{
+  position:absolute;left:50%;bottom:13vh;transform:translateX(-50%);
+  width:min(650px,88vw);text-align:center;padding:18px 22px;border-radius:22px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(14px);font-size:1.15rem;z-index:5;
+}
+.hidden{display:none!important}
+.next{position:absolute;bottom:5vh;z-index:6}
+
+.constellation-stage{
+  position:relative;
+  width:min(1280px,97vw);
+  height:min(620px,70vh);
+  margin-top:8vh;
+  border-radius:36px;
+  overflow:hidden;
+}
+#starName{
+  position:absolute;
+  inset:0;
+}
+.name-star{
+  position:absolute;
+  width:14px;
+  height:14px;
+  opacity:0;
+  transform:scale(.1);
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  background:#fff;
+  filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 20px #d9b7ff);
+  animation:starBirth .9s forwards ease, starGlow 2s infinite alternate ease-in-out;
+}
+.name-star::after{
+  content:"";
+  position:absolute;
+  inset:-8px;
+  clip-path:inherit;
+  background:rgba(255,255,255,.25);
+  filter:blur(5px);
+}
+.guide-line{
+  position:absolute;
+  height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,230,255,.75),transparent);
+  transform-origin:left center;
+  opacity:0;
+  animation:lineShow 1s forwards ease;
+  box-shadow:0 0 12px rgba(255,255,255,.7);
+}
+@keyframes starBirth{
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes starGlow{
+  from{filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #d9b7ff)}
+  to{filter:drop-shadow(0 0 13px #fff) drop-shadow(0 0 28px #ffc8f2)}
+}
+@keyframes lineShow{
+  to{opacity:.75}
+}
+.constellation-text{
+  position:absolute;
+  left:50%;
+  bottom:16px;
+  transform:translateX(-50%);
+  width:min(760px,90vw);
+  text-align:center;
+  padding:18px 24px;
+  border-radius:24px;
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(16px);
+  box-shadow:0 0 45px rgba(255,205,245,.18);
+}
+.constellation-text h1{
+  font-size:clamp(2.3rem,7vw,5.8rem);
+  letter-spacing:8px;
+  margin:4px 0;
+  background:linear-gradient(90deg,#fff,#ffd1f2,#bfaeff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+.constellation-text span{color:#ffd9f6;letter-spacing:4px;font-weight:700}
+.final-card h2{margin:18px 0;font-size:clamp(2rem,7vw,5rem);letter-spacing:6px;color:#ffd5f4;text-shadow:0 0 30px rgba(255,200,240,.7)}
+.signature{margin-top:20px;color:#ffdff7}
+
+@media(max-width:800px){
+  .constellation-stage{height:58vh;margin-top:10vh}
+  .name-star{width:10px;height:10px}
+  .top-text{top:4vh}
+  .constellation-text h1{letter-spacing:3px}
+}

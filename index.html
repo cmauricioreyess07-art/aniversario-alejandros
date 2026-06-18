@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cielo de Aniversario</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="space-bg">
+    <div class="nebula nebula-a"></div>
+    <div class="nebula nebula-b"></div>
+    <div class="stars-layer"></div>
+    <div class="shooting-stars"></div>
+  </div>
+
+  <main id="app">
+    <section class="screen active" id="welcome">
+      <div class="card hero">
+        <p class="mini">Para una historia que empezó a brillar...</p>
+        <h1>Un cielo para nuestro aniversario</h1>
+        <p class="text">Cada estrella guarda un recuerdo, una fecha y un pedacito de esta historia.</p>
+        <p class="hint">Presiona <b>F11</b> para vivirlo en pantalla completa.</p>
+        <button id="startBtn">Comenzar</button>
+      </div>
+    </section>
+
+    <section class="screen" id="sky">
+      <div class="top-text">
+        <p class="mini">Toca el cielo</p>
+        <h2>Haz aparecer estrellas</h2>
+        <p>Algunas guardan mensajes. Sigue tocando hasta revelar la constelación.</p>
+      </div>
+
+      <div id="clickArea"></div>
+      <div id="messageBox" class="message-box hidden"></div>
+      <button id="toConstellation" class="next hidden">Ver constelación</button>
+    </section>
+
+    <section class="screen" id="constellation">
+      <div class="top-text">
+        <p class="mini">Constelación especial</p>
+        <h2>El cielo empieza a escribir un nombre</h2>
+        <p>Observa cómo las estrellas se acomodan poco a poco.</p>
+      </div>
+
+      <div class="constellation-stage">
+        <div id="starName"></div>
+        <div id="constellationText" class="constellation-text hidden">
+          <p>Hay nombres que terminan escritos en el cielo.</p>
+          <h1>ALEJANDRO</h1>
+          <span>20/06/23</span>
+        </div>
+      </div>
+
+      <button id="toFinal" class="next hidden">Continuar</button>
+    </section>
+
+    <section class="screen" id="final">
+      <div class="card final-card">
+        <p class="mini">20/06/23</p>
+        <h1>Feliz aniversario</h1>
+        <p class="text">Desde ese día, el cielo empezó a guardar una historia diferente.</p>
+        <p class="text">Gracias por cada momento, cada risa, cada recuerdo y cada parte bonita de este camino.</p>
+        <h2>ALEJANDRO</h2>
+        <p class="signature">Con cariño, para celebrar esta historia</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
